@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  php:
+    env_file:
+      - .env
+    volumes:
+      - ./modul-a-php/uploads:/var/www/html/uploads:delegated
+  node:
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - PORT=${PORT}
+    volumes:
+      - ./modul-b-nodejs:/usr/src/app:delegated

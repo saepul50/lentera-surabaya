@@ -1,0 +1,24 @@
+# Composer dependencies (bisa diinstall ulang dengan `composer install`)
+vendor/
+
+# File upload warga (data pribadi, jangan dicommit)
+uploads/berkas/
+
+# File environment & konfigurasi sensitif
+.env
+*.env
+
+# File sementara
+*.log
+tmp_generated.pdf
+hash_output.txt
+cookies.txt
+change_passwords.php
+import_db.php
+test_pdf.php
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

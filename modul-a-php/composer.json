@@ -1,0 +1,6 @@
+{
+  "name": "lentera/modul-a",
+  "require": {
+    "dompdf/dompdf": "^3.1"
+  }
+}

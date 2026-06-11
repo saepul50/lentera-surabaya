@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Halaman Petugas</title>
+</head>
+<body>
+  <h1>Petugas - Ubah Status Pengajuan</h1>
+  <label>Pilih Pengajuan: <select id="sel"></select></label><br>
+  <label>Status: <select id="status"><option value="menunggu">menunggu</option><option value="diproses">diproses</option><option value="selesai">selesai</option><option value="ditolak">ditolak</option></select></label><br>
+  <label>Catatan: <input id="note"></label><br>
+  <button id="btn">Update</button>
+  <pre id="out"></pre>
+
+  <script>
+    const sel = document.getElementById('sel');
+    const out = document.getElementById('out');
+    async function load() {
+      const res = await fetch('/api/pengajuan.php');
+      const data = await res.json();
+      sel.innerHTML = '';
+      data.forEach(p => {
+        const opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.no_pengajuan + ' - ' + (p.keperluan||'');
+        sel.appendChild(opt);
+      });
+    }
+    document.getElementById('btn').addEventListener('click', async ()=>{
+      const id = sel.value; const status = document.getElementById('status').value; const note = document.getElementById('note').value;
+      try {
+        const res = await fetch('/api/pengajuan.php', {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(id), status: status, catatan_petugas: note, petugas_id: 999})});
+        const data = await res.json(); out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) { out.textContent = err.toString(); }
+    });
+    load();
+  </script>
+</body>
+</html>

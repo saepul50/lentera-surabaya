@@ -1,0 +1,43 @@
+name: Lentera Surabaya CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-node:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:6.0
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18.x
+          cache: 'npm'
+          cache-dependency-path: modul-b-nodejs/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd modul-b-nodejs
+          npm ci
+
+      - name: Start Node.js server
+        run: |
+          cd modul-b-nodejs
+          node server.js &
+          sleep 3
+
+      - name: Run socket tests
+        run: |
+          cd modul-b-nodejs
+          npm run test-socket

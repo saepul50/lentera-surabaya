@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Test Form Pengajuan</title>
+</head>
+<body>
+  <h1>Form Uji: Ajukan Surat</h1>
+  <form id="frm" enctype="multipart/form-data">
+    <label>User ID: <input name="user_id" value="1"></label><br>
+    <label>Penduduk ID: <input name="penduduk_id" value="2"></label><br>
+    <label>Jenis Surat ID: <input name="jenis_surat_id" value="1"></label><br>
+    <label>Keperluan: <input name="keperluan" value="Uji pengajuan dari browser"></label><br>
+    <label>Berkas pendukung: <input name="berkas[]" type="file" multiple></label><br>
+    <button type="submit">Kirim</button>
+  </form>
+
+  <pre id="out"></pre>
+
+  <script>
+    const form = document.getElementById('frm');
+    const out = document.getElementById('out');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      try {
+        const res = await fetch('/api/pengajuan.php', { method: 'POST', body: fd });
+        const text = await res.text();
+        try { out.textContent = JSON.stringify(JSON.parse(text), null, 2); }
+        catch (err) { out.textContent = text; }
+      } catch (err) {
+        out.textContent = err.toString();
+      }
+    });
+  </script>
+</body>
+</html>

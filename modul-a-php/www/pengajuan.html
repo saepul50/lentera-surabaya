@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detail Pengajuan</title>
+</head>
+<body>
+  <a href="/modul-a-php/www/index.php">Back</a>
+  <h1 id="title">Detail Pengajuan</h1>
+  <pre id="out"></pre>
+  <script>
+    const out = document.getElementById('out');
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    if (!id) { out.textContent = 'Missing id param'; }
+    else {
+      fetch('/api/pengajuan.php?id='+encodeURIComponent(id)).then(r=>r.json()).then(data=>{
+        out.textContent = JSON.stringify(data, null, 2);
+        // if generate_pdf available, provide link
+        const pdfLink = '/api/generate_pdf.php?id='+encodeURIComponent(id);
+        const a = document.createElement('a'); a.href = pdfLink; a.textContent = 'Preview/Generate PDF'; a.target='_blank';
+        document.body.appendChild(document.createElement('br'));
+        document.body.appendChild(a);
+      }).catch(err=>out.textContent = err);
+    }
+  </script>
+</body>
+</html>

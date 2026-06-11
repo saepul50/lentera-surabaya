@@ -1,0 +1,11 @@
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f7f7;color:#222;margin:0;padding:20px}
+.container{max-width:720px;margin:0 auto;background:#fff;padding:20px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+label{display:block;margin:8px 0}input,textarea,select{width:100%;padding:8px;margin-top:4px;border:1px solid #ccc;border-radius:4px}
+button{padding:10px 16px;background:#0366d6;color:#fff;border:none;border-radius:4px;cursor:pointer}
+.error{color:#a33;background:#fff0;padding:8px;border-radius:4px;margin-top:8px}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+pre{background:#f1f1f1;padding:10px;border-radius:4px;overflow:auto}
+input:focus,textarea:focus,select:focus,button:focus{outline:3px solid rgba(3,102,214,0.18);box-shadow:0 0 0 3px rgba(3,102,214,0.06)}
+button:hover{background:#0256b3}
+label{font-weight:600}

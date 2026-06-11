@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajukan Surat</title>
+</head>
+<body>
+  <h1>Ajukan Surat</h1>
+  <form id="frm" enctype="multipart/form-data">
+    <label>User ID: <input name="user_id" id="user_id" value="" placeholder="Mendeteksi user..."></label><br>
+    <label>Penduduk ID: <input name="penduduk_id" value="2"></label><br>
+    <label>Jenis Surat ID: <input name="jenis_surat_id" value="1"></label><br>
+    <label>Keperluan: <input name="keperluan" value="Permohonan contoh"></label><br>
+    <label>Berkas pendukung: <input name="berkas[]" type="file" multiple></label><br>
+    <button type="submit">Kirim</button>
+  </form>
+  <pre id="out"></pre>
+  <script>
+    const form = document.getElementById('frm');
+    const out = document.getElementById('out');
+    const userIdInput = document.getElementById('user_id');
+
+    // Auto-detect logged in user from session
+    (async function init() {
+      try {
+        const res = await fetch('/api/me.php', { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user && data.user.id) {
+            userIdInput.value = data.user.id;
+            userIdInput.placeholder = "Terdeteksi otomatis";
+          } else {
+            userIdInput.placeholder = "Belum login (menggunakan fallback)";
+          }
+        }
+      } catch (err) {
+        console.error('Gagal mengambil sesi user:', err);
+        userIdInput.placeholder = "Error mengambil sesi";
+      }
+    })();
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      try {
+        const res = await fetch('/api/pengajuan.php', { method: 'POST', credentials: 'include', body: fd });
+        const text = await res.text();
+        try { out.textContent = JSON.stringify(JSON.parse(text), null, 2); }
+        catch (err) { out.textContent = text; }
+      } catch (err) {
+        out.textContent = err.toString();
+      }
+    });
+  </script>
+</body>
+</html>
